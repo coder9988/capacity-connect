@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Competencies · Capacity Connect{% endblock %}
+{% block page_label %}Competencies{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">SKILL DEVELOPMENT</p><h1>{% if user.role == "employee" %}My competencies{% else %}Employee competencies{% endif %}</h1><p class="muted">A snapshot of skills being developed through learning.</p></div></div>
+<section class="card table-card">{% if records %}<div class="table-wrap"><table><thead><tr>{% if user.role != "employee" %}<th>Employee</th>{% endif %}<th>Competency</th><th>Category</th><th>Level</th><th>Updated</th></tr></thead><tbody>{% for record in records %}<tr>{% if user.role != "employee" %}<td>{{ record.employee.get_full_name|default:record.employee.username }}</td>{% endif %}<td><strong>{{ record.competency.name }}</strong></td><td>{{ record.competency.category|default:"—" }}</td><td><span class="badge">{{ record.get_level_display }}</span></td><td>{{ record.updated_at|date:"M j, Y" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">◈</div><h3>No competency records yet</h3><p>Records added by an administrator will appear here.</p></div>{% endif %}</section>
+{% endblock %}

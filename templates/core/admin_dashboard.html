@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin overview · Capacity Connect{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">PLATFORM OVERVIEW</p><h1>Good day, {{ user.first_name|default:user.username }} <span class="heading-wave">✦</span></h1><p class="muted">Here’s what’s happening across your learning community.</p></div><a class="button button-primary" href="{% url 'user_create' %}">＋ Add a user</a></div>
+<div class="stats-grid">
+<article class="stat-card"><div class="stat-icon blue">♙</div><span class="stat-label">Employees</span><strong>{{ stats.employees }}</strong><small>Active learner accounts</small></article>
+<article class="stat-card"><div class="stat-icon violet">✦</div><span class="stat-label">Trainers</span><strong>{{ stats.trainers }}</strong><small>Sharing their expertise</small></article>
+<article class="stat-card"><div class="stat-icon green">▤</div><span class="stat-label">Courses</span><strong>{{ stats.courses }}</strong><small>Across the organization</small></article>
+<article class="stat-card"><div class="stat-icon orange">↗</div><span class="stat-label">Enrollments</span><strong>{{ stats.enrollments }}</strong><small>Learning journeys started</small></article>
+</div>
+<div class="content-grid">
+<section class="card"><div class="section-header"><div><h2>Recent enrollments</h2><p class="muted">Latest learner activity</p></div><a class="text-link" href="{% url 'course_list' %}">View courses →</a></div>
+{% if recent_enrollments %}<div class="activity-list">{% for enrollment in recent_enrollments %}<div class="activity-row"><div class="avatar avatar-tiny">{{ enrollment.employee.first_name|default:enrollment.employee.username|slice:":1"|upper }}</div><div class="activity-copy"><strong>{{ enrollment.employee.get_full_name|default:enrollment.employee.username }}</strong><span>enrolled in <a href="{% url 'course_detail' enrollment.course.pk %}">{{ enrollment.course.title }}</a></span></div><time>{{ enrollment.enrolled_at|date:"M j" }}</time></div>{% endfor %}</div>{% else %}<div class="empty-inline">No enrollments yet. Share a course to get learning started.</div>{% endif %}</section>
+<section class="card"><div class="section-header"><div><h2>Popular courses</h2><p class="muted">By learner enrollments</p></div></div>
+{% if course_stats %}<div class="popular-list">{% for course in course_stats %}<div class="popular-row"><div class="popular-info"><strong>{{ course.title }}</strong><span>{{ course.enrollment_count }} learner{{ course.enrollment_count|pluralize }}</span></div><span class="popular-rank">0{{ forloop.counter }}</span></div>{% endfor %}</div>{% else %}<div class="empty-inline">Your course insights will appear here.</div>{% endif %}</section>
+</div>
+{% endblock %}

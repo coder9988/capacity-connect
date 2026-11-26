@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ enrollment.course.title }} · Learning{% endblock %}
+{% block page_label %}Learning space{% endblock %}
+{% block content %}
+<a href="{% url 'course_detail' enrollment.course.pk %}" class="back-link">← Course overview</a>
+<div class="page-heading"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>{{ enrollment.course.title }}</h1><p class="muted">Work through the lessons at your own pace.</p></div><div class="completion-pill">{{ enrollment.progress_percent }}% complete</div></div>
+<div class="progress-track progress-large"><span style="width: {{ enrollment.progress_percent }}%"></span></div>
+<div class="learning-layout"><section class="card lesson-content-card"><h2>Course lessons</h2>
+{% if lessons %}{% for lesson in lessons %}<article class="lesson-panel"><div class="lesson-panel-heading"><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ lesson.title }}</h3>{% if lesson.description %}<p class="muted">{{ lesson.description }}</p>{% endif %}</div>{% if lesson in enrollment.completed_lessons.all %}<span class="badge badge-green">Completed</span>{% endif %}</div><div class="lesson-body">{{ lesson.content|linebreaks }}</div>{% if lesson.resource_url %}<a class="resource-link" href="{{ lesson.resource_url }}" target="_blank" rel="noopener noreferrer">Open lesson resource ↗</a>{% endif %}{% if lesson not in enrollment.completed_lessons.all %}<form method="post" action="{% url 'lesson_complete' enrollment.course.pk lesson.pk %}">{% csrf_token %}<button class="button button-primary button-small" type="submit">Mark lesson complete</button></form>{% endif %}</article>{% endfor %}{% else %}<div class="empty-inline">There aren’t any lessons in this course yet.</div>{% endif %}</section>
+<aside class="card learning-aside"><h2>Assessments</h2><p class="muted">Check your understanding with a short quiz.</p>{% for quiz in quizzes %}<a class="quiz-link" href="{% url 'quiz_detail' quiz.pk %}"><span>✓</span><span>{{ quiz.title }}<small>{{ quiz.questions.count }} questions</small></span><b>→</b></a>{% empty %}<p class="muted">No assessments available yet.</p>{% endfor %}<div class="aside-note"><strong>Learning tip</strong><p>Mark each lesson complete as you finish it to keep your progress up to date.</p></div></aside></div>
+{% endblock %}

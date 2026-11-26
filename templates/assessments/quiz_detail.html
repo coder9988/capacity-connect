@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} · Capacity Connect{% endblock %}
+{% block page_label %}Assessment{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'course_detail' quiz.course.pk %}">← {{ quiz.course.title }}</a>
+<div class="page-heading"><div><p class="eyebrow">ASSESSMENT · PASS MARK {{ quiz.pass_mark }}%</p><h1>{{ quiz.title }}</h1><p class="muted">{{ quiz.description|default:"Answer each question and submit when you’re ready." }}</p></div></div>
+{% if user.role == "trainer" or user.role == "admin" or user.is_superuser %}
+<section class="card"><div class="section-header"><div><h2>Quiz questions</h2><p class="muted">Correct answers are protected and are not displayed here.</p></div><a class="button button-primary" href="{% url 'question_create' quiz.pk %}">＋ Add question</a></div><div class="curriculum-list">{% for question in quiz.questions.all %}<div class="curriculum-row"><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><strong>{{ question.text }}</strong><span class="badge">{{ question.options.count }} options</span></div>{% empty %}<div class="empty-inline">No questions yet. Add questions before learners can attempt this quiz.</div>{% endfor %}</div></section>
+<section class="card section-gap"><h2>Learner results</h2>{% if attempts %}<div class="table-wrap"><table><thead><tr><th>Learner</th><th>Score</th><th>Result</th><th>Submitted</th></tr></thead><tbody>{% for attempt in attempts %}<tr><td>{{ attempt.employee.get_full_name|default:attempt.employee.username }}</td><td>{{ attempt.score }}/{{ attempt.total_questions }} ({{ attempt.percentage }}%)</td><td><span class="badge {% if attempt.passed %}badge-green{% else %}badge-orange{% endif %}">{{ attempt.passed|yesno:"Passed,Needs practice" }}</span></td><td>{{ attempt.submitted_at|date:"M j, Y" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No learner submissions yet.</p>{% endif %}</section>
+{% else %}
+{% if latest_attempt %}<div class="result-banner {% if latest_attempt.passed %}result-pass{% else %}result-retry{% endif %}"><strong>Latest result: {{ latest_attempt.percentage }}% · {{ latest_attempt.passed|yesno:"Passed,Not passed yet" }}</strong><span>{{ latest_attempt.score }} correct out of {{ latest_attempt.total_questions }}. You can try again below.</span></div>{% endif %}
+<form class="card quiz-form" method="post" action="{% url 'quiz_attempt' quiz.pk %}" data-confirm="Submit your answers now?">{% csrf_token %}
+{% for question in quiz.questions.all %}<fieldset class="question-block"><legend><span class="question-index">{{ forloop.counter|stringformat:"02d" }}</span>{{ question.text }}</legend><div class="option-list">{% for option in question.options.all %}<label class="option-label"><input type="radio" name="question_{{ question.pk }}" value="{{ option.pk }}" required><span>{{ option.text }}</span></label>{% empty %}<p class="muted">Question options are not available.</p>{% endfor %}</div></fieldset>{% empty %}<div class="empty-state"><h3>Quiz coming soon</h3><p>The trainer is still preparing questions.</p></div>{% endfor %}
+{% if quiz.questions.exists %}<button class="button button-primary" type="submit">Submit answers →</button>{% endif %}</form>
+{% endif %}
+{% endblock %}

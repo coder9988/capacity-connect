@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Create account · Capacity Connect{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <a class="brand auth-brand" href="{% url 'login' %}"><span class="brand-mark">C</span><span>capacity<span class="brand-light">connect</span></span></a>
+    <p class="eyebrow">START LEARNING</p>
+    <h1>Create your account</h1><p class="muted">Join your organization’s learning community.</p>
+    <form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}
+        <button class="button button-primary button-wide" type="submit">Create employee account <span>→</span></button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</section>
+{% endblock %}

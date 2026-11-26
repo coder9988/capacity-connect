@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Assessment results · Capacity Connect{% endblock %}
+{% block page_label %}Assessment results{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h1>Assessment results</h1><p class="muted">Review your quiz attempts and see how far you’ve come.</p></div></div>
+<section class="card table-card">{% if attempts %}<div class="table-wrap"><table><thead><tr><th>Assessment</th><th>Course</th><th>Score</th><th>Result</th><th>Date</th></tr></thead><tbody>{% for attempt in attempts %}<tr><td><a class="table-title" href="{% url 'quiz_detail' attempt.quiz.pk %}">{{ attempt.quiz.title }}</a></td><td>{{ attempt.quiz.course.title }}</td><td>{{ attempt.score }}/{{ attempt.total_questions }} <small>({{ attempt.percentage }}%)</small></td><td><span class="badge {% if attempt.passed %}badge-green{% else %}badge-orange{% endif %}">{{ attempt.passed|yesno:"Passed,Needs practice" }}</span></td><td>{{ attempt.submitted_at|date:"M j, Y" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">✓</div><h3>No results yet</h3><p>Complete an assessment in one of your enrolled courses.</p></div>{% endif %}</section>
+{% endblock %}

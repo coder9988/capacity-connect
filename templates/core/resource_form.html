@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Share a resource · Capacity Connect{% endblock %}
+{% block page_label %}Knowledge hub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">KNOWLEDGE HUB</p><h1>Share a resource</h1><p class="muted">Help colleagues find useful learning material.</p></div></div>
+<section class="card form-card"><form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="button button-primary" type="submit">Share resource</button></form></section>
+{% endblock %}

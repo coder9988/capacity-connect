@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My profile · Capacity Connect{% endblock %}
+{% block page_label %}My profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1>Profile settings</h1><p class="muted">Keep your personal and department details up to date.</p></div></div>
+<section class="card form-card"><form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="button button-primary" type="submit">Save changes</button></form><div class="role-note"><strong>Account role</strong><span>{{ user.get_role_display }} · Roles can only be changed by an administrator.</span></div></section>
+{% endblock %}

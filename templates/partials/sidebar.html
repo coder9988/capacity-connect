@@ -1,0 +1,31 @@
+<aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">C</span><span>capacity<span class="brand-light">connect</span></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="side-nav">
+        <a href="{% url 'dashboard' %}"><span class="nav-icon">⌂</span> Overview</a>
+        <a href="{% url 'course_list' %}"><span class="nav-icon">▤</span> Course library</a>
+        {% if user.role == "employee" %}
+        <a href="{% url 'my_courses' %}"><span class="nav-icon">▣</span> My learning</a>
+        <a href="{% url 'quiz_history' %}"><span class="nav-icon">✓</span> Assessment results</a>
+        <a href="{% url 'competency_list' %}"><span class="nav-icon">◈</span> My competencies</a>
+        {% endif %}
+        {% if user.role == "trainer" or user.role == "admin" or user.is_superuser %}
+        <a href="{% url 'course_create' %}"><span class="nav-icon">＋</span> Create course</a>
+        <a href="{% url 'resource_list' %}"><span class="nav-icon">↗</span> Resources</a>
+        {% endif %}
+        {% if user.role == "admin" or user.is_superuser %}
+        <a href="{% url 'user_list' %}"><span class="nav-icon">♙</span> User management</a>
+        {% endif %}
+        {% if user.role == "employee" %}
+        <a href="{% url 'resource_list' %}"><span class="nav-icon">↗</span> Knowledge hub</a>
+        {% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="sidebar-profile">
+            <div class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</div>
+            <div class="profile-copy"><strong>{{ user.get_full_name|default:user.username }}</strong><span>{{ user.get_role_display|default:"Admin" }}</span></div>
+        </div>
+        <a class="side-link" href="{% url 'profile' %}">Account settings</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-link logout-link" type="submit">Sign out</button></form>
+    </div>
+</aside>

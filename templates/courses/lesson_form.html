@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Capacity Connect{% endblock %}
+{% block page_label %}Lesson editor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">{{ course.title }}</p><h1>{{ title }}</h1><p class="muted">Add clear learning content and supporting resources.</p></div></div>
+<section class="card form-card wide-form"><form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}<div class="form-actions"><button class="button button-primary" type="submit">Save lesson</button><a class="button button-secondary" href="{% url 'course_detail' course.pk %}">Cancel</a></div></form></section>
+{% endblock %}

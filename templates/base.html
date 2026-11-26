@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Capacity Connect{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-shell">
+    {% include "partials/sidebar.html" %}
+    <main class="main-area">
+        {% include "partials/navbar.html" %}
+        <div class="page-content">
+            {% include "partials/messages.html" %}
+{% else %}
+<main class="auth-shell">
+    {% include "partials/messages.html" %}
+{% endif %}
+{% block content %}{% endblock %}
+{% if user.is_authenticated %}
+            {% include "partials/footer.html" %}
+        </div>
+    </main>
+</div>
+{% else %}
+</main>
+{% endif %}
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

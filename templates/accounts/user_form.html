@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Capacity Connect{% endblock %}
+{% block page_label %}User management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>{{ title }}</h1><p class="muted">Set account details, role and access status.</p></div><a class="button button-secondary" href="{% url 'user_list' %}">Back to users</a></div>
+<section class="card form-card"><form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="button button-primary" type="submit">Save user</button></form></section>
+{% endblock %}

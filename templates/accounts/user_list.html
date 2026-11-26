@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}User management · Capacity Connect{% endblock %}
+{% block page_label %}User management{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>User management</h1><p class="muted">Manage account access and assign platform roles.</p></div><a class="button button-primary" href="{% url 'user_create' %}">＋ Add user</a></div>
+<section class="card table-card">
+{% if users %}<div class="table-wrap"><table><thead><tr><th>Person</th><th>Department</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
+{% for person in users %}<tr><td><strong>{{ person.get_full_name|default:person.username }}</strong><small class="table-sub">{{ person.email|default:"No email added" }}</small></td><td>{{ person.department|default:"—" }}</td><td><span class="badge">{{ person.get_role_display }}</span></td><td><span class="status-dot {% if person.is_active %}active{% else %}inactive{% endif %}"></span>{{ person.is_active|yesno:"Active,Inactive" }}</td><td><a class="text-link" href="{% url 'user_edit' person.pk %}">Edit</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><h3>No users yet</h3><p>Create an account to get started.</p></div>{% endif %}
+</section>
+{% endblock %}

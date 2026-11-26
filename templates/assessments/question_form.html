@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Add question · Capacity Connect{% endblock %}
+{% block page_label %}Assessment builder{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">{{ quiz.course.title }} · {{ quiz.title }}</p><h1>Add quiz questions</h1><p class="muted">Every question has four answer options and one correct answer.</p></div><a class="button button-secondary" href="{% url 'course_detail' quiz.course.pk %}">Finish later</a></div>
+<section class="card form-card wide-form"><h2>Question {{ quiz.questions.count|add:1 }}</h2><form method="post" class="form-stack">{% csrf_token %}{% include "partials/form_fields.html" %}<button class="button button-primary" type="submit">Save question and add another</button></form></section>
+{% if quiz.questions.exists %}<section class="card section-gap"><div class="section-header"><div><h2>Questions added</h2><p class="muted">Correct answers are hidden from learners.</p></div></div><div class="curriculum-list">{% for question in quiz.questions.all %}<div class="curriculum-row"><span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span><strong>{{ question.text }}</strong><span class="badge">{{ question.options.count }} options</span></div>{% endfor %}</div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Knowledge hub · Capacity Connect{% endblock %}
+{% block page_label %}Knowledge hub{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">SHARED KNOWLEDGE</p><h1>Knowledge hub</h1><p class="muted">Articles and resources shared by your learning community.</p></div>{% if user.role == "trainer" or user.role == "admin" or user.is_superuser %}<a class="button button-primary" href="{% url 'resource_create' %}">＋ Share a resource</a>{% endif %}</div>
+{% if resources %}<div class="resource-grid resource-grid-large">{% for resource in resources %}<article class="card resource-card"><span class="resource-icon">↗</span><h2>{{ resource.title }}</h2><p>{{ resource.description }}</p><div class="resource-byline">Shared by {{ resource.created_by.get_full_name|default:resource.created_by.username }} · {{ resource.created_at|date:"M j, Y" }}</div><a class="button button-secondary button-small" href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">Open resource ↗</a></article>{% endfor %}</div>{% else %}<section class="card empty-state"><div class="empty-icon">↗</div><h3>No resources shared yet</h3><p>Useful articles and tools will be collected here.</p></section>{% endif %}
+{% endblock %}

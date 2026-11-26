@@ -1,0 +1,4 @@
+<header class="topbar">
+    <div class="topbar-title">Learning workspace <span class="crumb-dot">/</span> <span>{% block page_label %}Overview{% endblock %}</span></div>
+    <div class="topbar-actions"><span class="welcome-label">Welcome back, {{ user.first_name|default:user.username }}</span><a class="avatar avatar-small" href="{% url 'profile' %}">{{ user.first_name|default:user.username|slice:":1"|upper }}</a></div>
+</header>

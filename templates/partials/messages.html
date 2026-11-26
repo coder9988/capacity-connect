@@ -1,0 +1,5 @@
+{% if messages %}
+<div class="toast-stack">
+    {% for message in messages %}<div class="alert {{ message.tags }}">{{ message }}<button type="button" class="alert-close" aria-label="Dismiss">×</button></div>{% endfor %}
+</div>
+{% endif %}
